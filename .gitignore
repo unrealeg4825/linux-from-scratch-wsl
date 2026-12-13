@@ -1,0 +1,8 @@
+/sources/
+*.log
+*.qcow2
+*.ext4
+*.iso
+*.zip
+*.key
+.env
