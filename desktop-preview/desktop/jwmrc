@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<JWM>
+  <RootMenu onroot="123" height="36">
+    <Program label="Network Connections">nm-connection-editor</Program>
+    <Program label="Cedar AI" icon="guide.png">/opt/desk/apps.py Cedar</Program>
+    <Program label="Software" icon="folder.png">/opt/desk/apps.py Software</Program>
+    <Program label="Settings" icon="disk.png">/opt/desk/apps.py Settings</Program>
+    <Program label="Files" icon="folder.png">thunar /home/live</Program>
+    <Program label="Storage" icon="disk.png">python3 /opt/desk/panel.py storage</Program>
+    <Separator/>
+    <Program label="Chromium" icon="browser.png">chromium</Program>
+    <Program label="Mousepad Text Editor" icon="editor.png">mousepad</Program>
+    <Program label="Terminal" icon="terminal.png">xterm -fa Monospace -fs 12</Program>
+    <Separator/>
+    <Program label="Desktop Guide" icon="guide.png">mousepad /home/live/Welcome.txt</Program>
+    <Menu label="Windows">
+      <Restart label="Refresh panel"/>
+    </Menu>
+    <Separator/>
+    <Exit label="Sign out" confirm="true"/>
+  </RootMenu>
+  <IconPath>/opt/desk/icons</IconPath>
+  <Desktops width="1" height="1"><Background type="solid">#10192F</Background></Desktops>
+  <StartupCommand>feh --bg-fill /opt/desk/dusk.png</StartupCommand>
+  <StartupCommand>nm-applet</StartupCommand>
+  <StartupCommand>touch /tmp/jwm-started</StartupCommand>
+  <Tray x="0" y="-1" height="46" autohide="off">
+    <TrayButton label="  Menu  " icon="menu.png" popup="Applications (Alt+F1)">root:1</TrayButton>
+    <TrayButton icon="folder.png" popup="Files (Super+E)" width="48">exec:thunar /home/live</TrayButton>
+    <TrayButton icon="browser.png" popup="Chromium" width="48">exec:chromium</TrayButton>
+    <TrayButton icon="editor.png" popup="Mousepad" width="48">exec:mousepad</TrayButton>
+    <TrayButton icon="terminal.png" popup="Terminal" width="48">exec:xterm -fa Monospace -fs 12</TrayButton>
+    <TrayButton label="  Cedar AI  ">exec:/opt/desk/apps.py Cedar</TrayButton>
+    <TrayButton label="  Software  ">exec:/opt/desk/apps.py Software</TrayButton>
+    <TrayButton label="  Settings  ">exec:/opt/desk/apps.py Settings</TrayButton>
+    <TaskList maxwidth="240" labeled="true"/>
+    <Dock/>
+    <TrayButton label="  Network  " popup="Network Connections">exec:nm-connection-editor</TrayButton>
+    <TrayButton icon="disk.png" label=" Storage " popup="Available space">exec:python3 /opt/desk/panel.py storage</TrayButton>
+    <Clock format="  %a  %b %d   %H:%M  "/>
+    <TrayButton label="  |  " popup="Show desktop">showdesktop</TrayButton>
+  </Tray>
+  <WindowStyle decorations="flat">
+    <Font>DejaVu Sans Bold-10</Font><Width>2</Width><Height>32</Height>
+    <Foreground>#D7DEE9</Foreground><Background>#29344D</Background><Outline>#2A3854</Outline>
+    <Active><Foreground>#FFFFFF</Foreground><Background>#23365A</Background><Outline>#74D4C8</Outline></Active>
+  </WindowStyle>
+  <TrayStyle decorations="flat">
+    <Font>DejaVu Sans Bold-10</Font><Foreground>#E6F1FF</Foreground><Background>#101A30</Background>
+    <Outline>#243355</Outline><Active><Foreground>#A3FAE7</Foreground><Background>#294368</Background></Active>
+  </TrayStyle>
+  <MenuStyle decorations="flat">
+    <Font>DejaVu Sans-11</Font><Foreground>#F1F7FE</Foreground><Background>#17253F</Background>
+    <Outline>#324767</Outline><Active><Foreground>#102034</Foreground><Background>#83E4D0</Background></Active>
+  </MenuStyle>
+  <FocusModel>click</FocusModel>
+  <Key mask="A" key="F1">root:1</Key>
+  <Key mask="A" key="Tab">nextstacked</Key>
+  <Key mask="A" key="F4">close</Key>
+  <Key mask="CA" key="t">exec:xterm -fa Monospace -fs 12</Key>
+  <Key mask="CA" key="e">exec:mousepad</Key>
+  <Key mask="CA" key="b">exec:chromium</Key>
+  <Key mask="4" key="d">showdesktop</Key>
+  <Key mask="4" key="e">exec:thunar /home/live</Key>
+  <Key mask="CA" key="s">exec:python3 /opt/desk/panel.py storage</Key>
+</JWM>

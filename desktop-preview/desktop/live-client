@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+/opt/desk/splash
+if ! passwd -S live | grep -q '^live P '; then
+    runuser -u live -- feh --no-fehbg --bg-fill /opt/desk/dusk.png
+    if ! account=$(runuser -u live -- python3 /opt/desk/panel.py setup); then exit 0; fi
+    [[ $account == live:* && $account != *$'\n'* ]] || exit 1
+    printf '%s\n' "$account" | chpasswd
+    unset account
+fi
+exec runuser -u live -- /opt/desk/session

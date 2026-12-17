@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+export HOME=/home/live USER=live LOGNAME=live LANG=C.UTF-8
+export XDG_RUNTIME_DIR=/tmp/lfs-session-$(id -u)
+export GDK_BACKEND=x11 MOZ_ENABLE_WAYLAND=0 LIBGL_ALWAYS_SOFTWARE=1
+mkdir -p -m 700 "$XDG_RUNTIME_DIR"
+cd "$HOME"
+xset s off || true
+xsetroot -cursor_name left_ptr
+feh --no-fehbg --bg-fill /opt/desk/dusk.png
+python3 /opt/desk/panel.py login || exit 0
+dbus-run-session -- jwm -f /opt/desk/jwmrc
+touch /tmp/desk-relogin

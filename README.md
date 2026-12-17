@@ -2,7 +2,21 @@
 
 Build an x86-64 Linux system from source in Debian on WSL 2. Boot it in an offline QEMU virtual machine with a serial console, systemd and Linux 7.1.8. Windows keeps its existing partitions and bootloader.
 
-**Development build.** The original build reached GCC pass 1. The fresh installer, final image and first boot still need end-to-end testing. There is no prebuilt ISO or desktop environment.
+## Desktop Preview 5
+
+The bootable x86-64 desktop preview uses Debian 13 packages. It includes a graphical desktop and disk installer, Ethernet and Wi-Fi, Chromium, Mousepad, a file manager, Settings, Software, and Cedar AI.
+
+- [Bootable ISO, checksums and tagged source](https://github.com/unrealeg4825/linux-from-scratch-wsl/releases/tag/desktop-preview-5)
+- [Installation and networking guide](desktop-preview/INSTALL.md)
+- [Desktop source and build notes](desktop-preview/README.md)
+
+![Preview 5 desktop with the taskbar and application menu](desktop-preview/screenshots/desktop.png)
+
+[First boot](desktop-preview/screenshots/first-boot.png) · [Network Connections](desktop-preview/screenshots/network.png)
+
+## Linux From Scratch build for WSL
+
+The WSL project builds a command-line Linux From Scratch system from upstream sources. The original build reached GCC pass 1. The fresh setup, final image and first boot still need end-to-end testing.
 
 ## Download the source
 
@@ -62,4 +76,4 @@ Expect Linux From Scratch, a 7.1.8 kernel, and an ext4 root on /dev/vda. The VM 
 - If a download fails during setup, rerun the install command. It refuses to replace an existing build. Do not delete an existing /opt/lfs131 directory to force a retry.
 - If compilation stops, inspect build.log and the newest package log under `/opt/lfs131/host/mnt/lfs/jhalfs/logs`. After resolving the error, run **Resume.cmd**. Some interrupted stages need manual cleanup or remounting. Resume cannot initialize a new installation.
 - The installer copies the scripts into Debian. Changes to the Windows folder do not affect a running build. Before installing, edit [configure.sh](configure.sh) for the hostname, Pacific time zone, US locale or four parallel jobs. [build.sh](build.sh) generates the kernel configuration from the Linux source.
-- This independent project targets a virtual machine. It does not install to physical disks. For a graphical desktop, see [Beyond Linux From Scratch](https://www.linuxfromscratch.org/blfs/). Upstream projects retain their respective licenses.
+- The WSL build targets QEMU. Upstream projects retain their respective licenses.

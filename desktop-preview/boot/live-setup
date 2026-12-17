@@ -1,0 +1,15 @@
+if [ -z "$uuid" ]; then
+ mkdir -p media/installer
+ mount -o move /disc /root/media/installer || fail media-move
+ cp /installer.py opt/desk/
+ echo 'live ALL=(root) NOPASSWD: /opt/desk/install-desktop ""' >etc/sudoers.d/installer
+ chmod 440 etc/sudoers.d/installer
+ cat >opt/desk/install-desktop <<'WRAP'
+#!/bin/sh
+export DISPLAY=:37 XAUTHORITY=/home/live/.Xauthority HOME=/root
+exec /usr/bin/python3 -I /opt/desk/installer.py
+WRAP
+ chmod 755 opt/desk/install-desktop
+ sed -i '/<RootMenu/a\    <Program label="Install to Disk" icon="disk.png">sudo -n /opt/desk/install-desktop</Program>' opt/desk/jwmrc
+ sed -i '/<TaskList/i\    <TrayButton label="  Install  " popup="Install to Disk">exec:sudo -n /opt/desk/install-desktop</TrayButton>' opt/desk/jwmrc
+fi

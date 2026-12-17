@@ -1,0 +1,23 @@
+Linux From Scratch 13.1   /   Desktop Preview 2
+
+Menu or Alt+F1     Applications
+Super+E            Thunar file explorer
+Ctrl+Alt+S         Storage
+Ctrl+Alt+E         Mousepad text editor
+Ctrl+Alt+B         Chromium
+Ctrl+Alt+T         Terminal
+Alt+Tab            Switch windows
+Super+D            Show desktop
+
+Use Menu > Sign out to return to login. Close the desktop from there.
+The live ISO stores files and the live account password in memory
+until shutdown. Save important documents to persistent storage.
+The Windows launcher keeps the Linux home folder and password
+between sessions and reports Windows drive space at launch.
+
+JWM, Thunar, Mousepad and Chromium are packaged by Debian.
+
+Networking
+Click the network icon beside the clock to join Wi-Fi or check Ethernet.
+Use Menu > Network Connections to edit saved profiles or add a hidden network.
+Connections saved in the live session are cleared when you restart.

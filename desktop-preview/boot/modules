@@ -1,0 +1,6 @@
+ata_piix ahci sd_mod sr_mod isofs loop squashfs overlay evdev psmouse atkbd i8042 xhci_pci uhci_hcd ehci_pci usb_storage usbhid hid_generic virtio_pci virtio_blk virtio_scsi bochs virtio_gpu qxl vmwgfx e1000 e1000e virtio_net pcnet32 8139too
+ext4 nvme uas vfat
+nls_cp437 nls_iso8859-1 efivarfs autofs4
+nls_cp437 nls_iso8859-1 efivarfs autofs4
+nls_cp437 nls_iso8859-1 efivarfs autofs4
+nls_ascii nls_cp437 nls_iso8859-1 efivarfs autofs4

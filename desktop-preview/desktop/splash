@@ -1,0 +1,18 @@
+#!/usr/bin/python3
+import gi
+gi.require_version('Gtk','3.0')
+from gi.repository import Gtk,Gdk,GLib
+w=Gtk.Window(decorated=False)
+w.set_position(Gtk.WindowPosition.CENTER)
+w.set_default_size(370,210)
+w.override_background_color(Gtk.StateFlags.NORMAL,Gdk.RGBA(.08,.13,.22,1))
+b=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=12)
+b.set_border_width(36);w.add(b)
+l=Gtk.Label();l.set_markup('<span size="34000" foreground="#85e8d5">◢◣</span>\n<span size="18000" foreground="white"><b>LFS   /   13.1</b></span>\n<span foreground="#c2d6ec">Starting desktop…</span>')
+l.set_justify(Gtk.Justification.CENTER);b.add(l)
+bar=Gtk.ProgressBar();b.add(bar)
+def advance():
+ v=bar.get_fraction()+.035
+ if v>=1:Gtk.main_quit();return False
+ bar.set_fraction(v);return True
+GLib.timeout_add(65,advance);w.show_all();Gtk.main()

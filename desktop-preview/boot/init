@@ -1,0 +1,65 @@
+#!/bin/busybox sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+/bin/busybox --install -s /bin
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+test ! -c /dev/ttyS0 || exec >/dev/ttyS0 2>&1
+fail() { echo "Preview error: $*"; exec sh </dev/console >/dev/console 2>&1; }
+echo 'Starting LFS Desktop Preview on Debian 13'
+for m in $(cat /modules); do /bin/modprobe "$m" || echo "module $m unavailable"; done
+uuid=$(sed -n "s/.*desktop_root=\\([0-9a-fA-F-]*\\).*/\\1/p" /proc/cmdline)
+if [ -n "$uuid" ]; then
+ sleep 3
+ dev=$(findfs "UUID=$uuid") || fail partition
+ mount -t ext4 -o rw "$dev" /root || fail ext4
+else
+for i in $(seq 1 30); do
+ for d in /dev/sr* /dev/sd? /dev/vd?; do
+    [ -b "$d" ] || continue
+    mount -t iso9660 -o ro "$d" /disc 2>/dev/null || continue
+    [ -f /disc/live/desktop.sfs ] && break 2
+    umount /disc
+ done
+ sleep 1
+done
+losetup -r /dev/loop0 /disc/live/desktop.sfs || fail media
+mount -t squashfs -o ro /dev/loop0 /lower || fail squashfs
+mount -t tmpfs -o mode=0755 tmpfs /memory || fail tmpfs
+mkdir /memory/upper /memory/work
+mount -t overlay overlay -o lowerdir=/lower,upperdir=/memory/upper,workdir=/memory/work /root || fail overlay
+fi
+cd /root
+. /live-setup
+cp /apps.py opt/desk/apps.py; chmod 755 opt/desk/apps.py
+cp /panel.py opt/desk/panel.py
+if [ -n "$uuid" ]; then echo "UUID=$uuid / ext4 defaults 0 1" >etc/fstab; touch etc/desktop-installed; else echo "overlay / overlay defaults 0 0" >etc/fstab; fi
+echo lfs-preview >etc/hostname
+echo '127.0.0.1 localhost lfs-preview' >etc/hosts
+mkdir -p etc/systemd/system/multi-user.target.wants etc/systemd/network
+ln -sf /dev/null etc/systemd/system/getty@tty1.service
+ln -sf /usr/lib/systemd/system/multi-user.target etc/systemd/system/default.target
+cat >etc/systemd/system/desktop.service <<'UNIT'
+[Unit]
+Description=Desktop preview
+After=systemd-user-sessions.service systemd-udev-trigger.service
+SuccessAction=poweroff
+[Service]
+ExecStart=/opt/desk/start live
+TTYPath=/dev/tty1
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=journal+console
+UNIT
+cat >etc/systemd/system/check.service <<'UNIT'
+[Unit]
+After=desktop.service
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c 'until test -f /tmp/login-ready; do sleep 1; done; echo DESKTOP_READY >/dev/ttyS0'
+UNIT
+for f in desktop check; do ln -sf ../$f.service etc/systemd/system/multi-user.target.wants/$f.service; done
+echo 'Starting desktop'
+for d in dev proc sys; do mount -o move /$d /root/$d || fail "$d"; done
+cd /
+exec switch_root /root /usr/lib/systemd/systemd

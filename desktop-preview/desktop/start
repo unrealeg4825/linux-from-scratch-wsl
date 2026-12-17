@@ -1,0 +1,28 @@
+#!/bin/bash
+set -euo pipefail
+cd /home/live
+export HOME=$PWD
+export XAUTHORITY=$HOME/.Xauthority
+mode=${1:-live}
+while true; do
+cookie=$(tr -d - </proc/sys/kernel/random/uuid)
+display=:37
+touch "$XAUTHORITY"
+chmod 600 "$XAUTHORITY"
+xauth add "$display" . "$cookie"
+case $mode in
+  preview)
+    export DISPLAY=:0
+    xinit /opt/desk/session -- /usr/bin/Xephyr "$display" -auth "$XAUTHORITY" -nolisten tcp -screen 1280x800 -resizeable -title 'LFS 13.1 | Desktop'
+    ;;
+  test)
+    xinit /opt/desk/session -- /usr/bin/Xvfb "$display" -auth "$XAUTHORITY" -nolisten tcp -screen 0 1280x800x24
+    ;;
+  live)
+    chown live:live "$XAUTHORITY"
+    xinit /opt/desk/live-client -- /usr/lib/xorg/Xorg "$display" vt1 -keeptty -auth "$XAUTHORITY" -nolisten tcp
+    ;;
+esac
+test -f /tmp/desk-relogin || exit 0
+unlink /tmp/desk-relogin
+done

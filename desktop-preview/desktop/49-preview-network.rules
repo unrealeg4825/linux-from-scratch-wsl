@@ -1,0 +1,11 @@
+polkit.addRule(function(action, subject) {
+    var allowed = [
+        "network-control", "wifi.scan", "enable-disable-wifi",
+        "enable-disable-network", "settings.modify.own", "settings.modify.system"
+    ];
+    if (subject.user === "live" && allowed.some(function(permission) {
+        return action.id === "org.freedesktop.NetworkManager." + permission;
+    })) {
+        return polkit.Result.YES;
+    }
+});

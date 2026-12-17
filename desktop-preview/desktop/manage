@@ -1,0 +1,19 @@
+#!/bin/bash
+set -eu
+cd /
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin DEBIAN_FRONTEND=noninteractive
+case "$1" in
+ clock|sync)
+ test ! -e /run/windows-space && test -d /run/systemd/system || { echo 'Use Windows settings for the WSL clock.' >&2; exit 1; }
+ if [[ $1 == sync ]]; then timedatectl set-ntp true; else
+ [[ $2 =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9]{2}:[0-9]{2}:[0-9]{2}$ ]] || exit 1
+ if systemctl is-active -q systemd-timesyncd; then timedatectl set-ntp false; fi
+ timedatectl set-time "$2"
+ fi;;
+ install|remove)
+ case "$2" in galculator|ristretto|xarchiver|evince|vlc|gimp) ;; *) exit 1;; esac
+ if [[ $1 == install ]]; then apt-get update >/dev/null; fi
+ apt-get -y --no-install-recommends "$1" "$2" >/dev/null;;
+ *) exit 1;;
+esac
+echo 'Done'
